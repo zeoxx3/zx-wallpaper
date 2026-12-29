@@ -1,65 +1,17 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta name="google-site-verification" content="-kg-vj4ozJyTpVCniSAFndtZnaiH9FZedghSlUE7Cvc" />
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZX Wallpaper</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-base: #060811;
-      --bg-panel: rgba(15, 23, 42, 0.8);
-      --border-panel: rgba(148, 163, 184, 0.24);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-    }
 
-    html.sunlight {
-      --bg-base: #f8fafc;
-      --bg-panel: #ffffff;
-      --border-panel: #0f172a;
-      --text-main: #0f172a;
-      --text-muted: #334155;
-      --accent: #0284c7;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg-base);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .backdrop-layer {
-      position: fixed;
+    * { box-sizing:     body       margin: family: 'Inter', -bg-base);
+                tion: fixed;
       inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    html.sunlight .backdrop-layer {
-      display: none;
-    }
-    .aurora-mesh {
-      position: absolute;
+            display:     sh {
+      ;
       inset: -20%;
-      transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
-      transition: transform 0.2s ease-out;
-      background:
+      translate3d(var(--px, 0px), var(--py, 0px), 0);
+      transition: transform       background:
         radial-gradient(ellipse 55% 45% at 18% 20%, rgba(56, 189, 248, 0.26), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 82% 24%, rgba(168, 85, 247, 0.22), transparent 70%),
-        radial-gradient(ellipse 60% 50% at 50% 85%, rgba(16, 185, 129, 0.14), transparent 75%);
+        radial-gradient(ellipse 50% 45% at 82% 24%, rgba(168, 85, 247, 0.22), transparent lipse 60% 50% at 50% 85%, rgba(16, 185, 129, 0.14), transparent 75%);
       animation: auroraHue 16s ease-in-out infinite alternate;
     }
-    @keyframes auroraHue {
+    @keyframes 
       0% { filter: hue-rotate(0deg) saturate(1.1); }
       100% { filter: hue-rotate(32deg) saturate(1.3); }
     }
@@ -120,28 +72,14 @@
             ZX
           </div>
           <div>
-            <h1 class="text-lg font-extrabold tracking-tight leading-tight">ZX Wallpaper</h1>
-            <p class="text-xs opacity-75">Cloudinary + Firestore • Exact Search • N=N Ad Unlock</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="sunlightBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-500/40 hover:border-sky-400 transition">
-            Sunlight Mode
-          </button>
-          <button id="openUploadBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-400 text-slate-950 hover:bg-sky-300 transition">
-            Upload
-          </button>
-          <button id="openQueueBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-400/60 text-amber-300 hover:bg-amber-400/10 transition flex items-center gap-1.5">
-            <span>Ad Queue</span>
-            <span id="queueBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold">0</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
+            <h1 class="htext-lg font-extrabold tracking-tight leading-tight">ZX Wallpaper</h1>
+            <p class=s opacity-75">Cloudinary + Firestore • Exact Search • N=N 
+        flex-wraitems-center           button" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-500/40             Sunlight Mode
+          ton>
+          <button nUploadBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-400           <button id="openQueueBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-400/60 text-amber-300 hover:bg-amber-400/10 transition flex items-center gap-1.5">
+                        <span id="queueBadge" class="px-1.5 py-0.5 rounded-full       
     <section class="max-w-7xl w-full mx-auto px-4 pt-4">
-      <div id="topAdSlot" class="ad-box rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      d="topAdSlot" class="ad-box rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div>
           <span class="font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 mr-2">Ad Slot</span>
           <span id="topAdText" class="font-semibold">Top Banner • Rule: N Wallpapers = N Ads</span>
