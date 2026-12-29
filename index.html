@@ -105,17 +105,14 @@
   </style>
 </head>
 <body>
-  <!-- Animated Backdrop -->
   <div class="backdrop-layer" aria-hidden="true">
     <div id="auroraMesh" class="aurora-mesh"></div>
     <canvas id="bokehCanvas"></canvas>
   </div>
 
-  <!-- Toast Stack -->
   <div id="toastStack" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm"></div>
 
   <div class="relative z-10 min-h-screen flex flex-col">
-    <!-- Header -->
     <header class="sticky top-0 z-30 panel border-b">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -124,7 +121,7 @@
           </div>
           <div>
             <h1 class="text-lg font-extrabold tracking-tight leading-tight">ZX Wallpaper</h1>
-            <p class="text-xs opacity-75">IndexedDB Library • Exact Search • N=N Ad Unlock</p>
+            <p class="text-xs opacity-75">Cloudinary + Firestore • Exact Search • N=N Ad Unlock</p>
           </div>
         </div>
 
@@ -143,14 +140,16 @@
       </div>
     </header>
 
-    <!-- Top Ad & Backup Bar -->
     <section class="max-w-7xl w-full mx-auto px-4 pt-4">
-      <div class="ad-box rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div id="topAdSlot" class="ad-box rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div>
           <span class="font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 mr-2">Ad Slot</span>
-          <span class="font-semibold">Top Banner • Rule: N Wallpapers = N Ads</span>
+          <span id="topAdText" class="font-semibold">Top Banner • Rule: N Wallpapers = N Ads</span>
         </div>
         <div class="flex items-center gap-2">
+          <button id="openAdConfigBtn" type="button" class="px-3 py-1.5 rounded-lg font-bold border border-amber-400/50 text-amber-300 hover:bg-amber-400/10">
+            Ad Setup
+          </button>
           <button id="exportBackupBtn" type="button" class="px-3 py-1.5 rounded-lg font-bold border border-sky-400/40 text-sky-300 hover:bg-sky-400/10">
             Export JSON
           </button>
@@ -162,7 +161,6 @@
       </div>
     </section>
 
-    <!-- Search & Filters -->
     <section class="max-w-7xl w-full mx-auto px-4 pt-4 space-y-3">
       <div class="panel rounded-2xl p-3.5 flex flex-col md:flex-row gap-3 items-stretch md:items-center">
         <input
@@ -179,7 +177,7 @@
           <select id="sortSelect" class="rounded-xl px-3 py-2.5 text-sm bg-slate-950/60 border border-slate-500/35 focus:outline-none focus:border-sky-400">
             <option value="uploads-first">Uploads First</option>
             <option value="newest">Newest</option>
-            <option value="title-asc">A → Z</option>
+            <option value="title-asc">A -> Z</option>
             <option value="category">Category</option>
           </select>
           <button id="resetBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40 hover:bg-rose-500/30">
@@ -188,17 +186,14 @@
         </div>
       </div>
 
-      <!-- Category Chips -->
       <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- Status Row -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-1 opacity-90">
         <span id="matchCounter" class="font-bold text-sky-300">Matches: 0</span>
-        <span id="storageStatus">Storage: Checking...</span>
+        <span id="storageStatus">Uploads: 0 / 5 • Delete Disabled • 18+ Blocked</span>
       </div>
     </section>
 
-    <!-- Gallery Grid -->
     <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1">
       <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
 
@@ -211,22 +206,20 @@
         </div>
       </div>
 
-      <!-- In-Feed Ad Slot -->
-      <div class="ad-box rounded-2xl px-4 py-3.5 mt-8 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <span class="font-semibold">In-Feed Ad Slot • Queue wallpapers and unlock them with matching ad steps (N=N).</span>
+      <div id="feedAdSlot" class="ad-box rounded-2xl px-4 py-3.5 mt-8 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span id="feedAdText" class="font-semibold">In-Feed Ad Slot • Queue wallpapers and unlock them with matching ad steps (N=N).</span>
         <button id="feedQueueBtn" type="button" class="px-3.5 py-2 rounded-xl font-bold bg-amber-400 text-slate-950 hover:bg-amber-300">
           Open Ad Queue
         </button>
       </div>
     </main>
 
-    <!-- Footer -->
     <footer class="max-w-7xl w-full mx-auto px-4 pb-8 pt-2">
-      <div class="ad-box rounded-2xl px-4 py-3 mb-3 text-center text-xs font-medium">
-        Footer Ad Slot • ZX Wallpaper • IndexedDB Local Storage + JSON Backup
+      <div id="footerAdSlot" class="ad-box rounded-2xl px-4 py-3 mb-3 text-center text-xs font-medium">
+        Footer Ad Slot • ZX Wallpaper • Cloudinary + Firestore • Delete Locked
       </div>
       <div class="panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs opacity-80">
-        <span>Zero external image links • Strict exact-match search</span>
+        <span>Max 5 uploads • No delete • Adult content blocked</span>
         <span>N Wallpapers = N Ads</span>
       </div>
     </footer>
@@ -238,7 +231,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold">Upload Wallpapers</h2>
-          <p class="text-xs opacity-75">Drag and drop or select multiple images for IndexedDB.</p>
+          <p class="text-xs opacity-75">Uploads to Cloudinary & syncs metadata to Firestore (max 5).</p>
         </div>
         <button type="button" data-close="uploadModal" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-500/40">Close</button>
       </div>
@@ -270,7 +263,7 @@
 
         <div id="uploadProgressWrap" class="hidden space-y-1">
           <div class="flex justify-between text-xs">
-            <span id="uploadProgressLabel">Saving...</span>
+            <span id="uploadProgressLabel">Uploading...</span>
             <span id="uploadProgressPct">0%</span>
           </div>
           <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
@@ -330,6 +323,7 @@
       <div id="adRunnerBox" class="hidden ad-box rounded-xl p-4 text-center space-y-2">
         <p class="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Ad Break</p>
         <p id="adRunnerLabel" class="text-sm font-bold">Ad 1 of 1</p>
+        <iframe id="adRunnerFrame" class="w-full h-24 rounded-lg border border-amber-400/40 bg-slate-950 hidden" sandbox="allow-scripts allow-same-origin"></iframe>
         <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden">
           <div id="adRunnerBar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 w-0 transition-all duration-150"></div>
         </div>
@@ -342,25 +336,65 @@
     </div>
   </div>
 
+  <!-- Ad Setup Modal -->
+  <div id="adConfigModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="panel rounded-2xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold">Ad Slots & Reward URL Setup</h2>
+          <p class="text-xs opacity-75">Add banner text/HTML or a reward ad URL for N=N queue unlocks.</p>
+        </div>
+        <button type="button" data-close="adConfigModal" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-500/40">Close</button>
+      </div>
+      <form id="adConfigForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Top Banner Text</label>
+          <input id="cfgTopAd" type="text" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-950/60 border border-slate-500/35" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">In-Feed Banner Text</label>
+          <input id="cfgFeedAd" type="text" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-950/60 border border-slate-500/35" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Footer Banner Text</label>
+          <input id="cfgFooterAd" type="text" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-950/60 border border-slate-500/35" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Ad Break URL (optional)</label>
+          <input id="cfgAdUrl" type="url" placeholder="https://example.com/ad" class="w-full rounded-xl px-3 py-2 text-sm bg-slate-950/60 border border-slate-500/35" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300">
+          Save Ad Settings
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const DB_NAME = 'zx_wallpaper_db_v2';
-    const STORE_NAME = 'wallpapers';
-    const LS_FALLBACK_KEY = 'zx_wallpaper_ls_v2';
+    const CLOUDINARY_CLOUD_NAME = 'xtmm8lzl';
+    const CLOUDINARY_UPLOAD_PRESET = 'zx_wallpapers';
+    const UPLOAD_LIMIT = 5;
+    const ALLOW_DELETE = false;
+    const ADULT_CONTENT_BLOCKED = true;
+
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyBU6OPdFrnMYeH_zJ10FPQa0i5mCa9buPk',
+      authDomain: 'zx-wallpapers.firebaseapp.com',
+      projectId: 'zx-wallpapers',
+      storageBucket: 'zx-wallpapers.firebasestorage.app',
+      messagingSenderId: '513484075700',
+      appId: '1:513484075700:web:a8f27d0e6fef79025f1de1'
+    };
+
+    const FIRESTORE_COLLECTION_URL = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/wallpapers?key=${FIREBASE_CONFIG.apiKey}`;
+    const BLOCKED_TERMS = ['nsfw', 'xxx', 'porn', 'adult', '18+', 'nude', 'erotic', 'sex', 'hentai'];
+
     const LS_SUNLIGHT_KEY = 'zx_wallpaper_sunlight_v2';
+    const LS_AD_CFG_KEY = 'zx_wallpaper_ad_cfg_v1';
 
     const CATEGORIES = [
-      'All',
-      'Uploaded',
-      'Cars',
-      'Vehicles',
-      'Animals',
-      'Plants',
-      'Anime',
-      'Galaxy',
-      'Cartoons',
-      'Superheroes',
-      'Gaming',
-      'Nature'
+      'All', 'Uploaded', 'Cars', 'Vehicles', 'Animals', 'Plants',
+      'Anime', 'Galaxy', 'Cartoons', 'Superheroes', 'Gaming', 'Nature'
     ];
 
     const state = {
@@ -374,8 +408,12 @@
       unlockedIds: new Set(),
       adsDone: 0,
       pendingFiles: [],
-      db: null,
-      usingFallbackStorage: false
+      adCfg: {
+        topText: 'Top Banner • Rule: N Wallpapers = N Ads',
+        feedText: 'In-Feed Ad Slot • Queue wallpapers and unlock them with matching ad steps (N=N).',
+        footerText: 'Footer Ad Slot • ZX Wallpaper • Cloudinary + Firestore • Delete Locked',
+        adUrl: ''
+      }
     };
 
     function toast(msg, type = 'info') {
@@ -389,7 +427,27 @@
       el.className = `panel rounded-xl px-4 py-2.5 text-xs font-bold border ${tone}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function isAdultContent(text) {
+      if (!ADULT_CONTENT_BLOCKED) return false;
+      const lower = String(text || '').toLowerCase();
+      return BLOCKED_TERMS.some((t) => lower.includes(t));
+    }
+
+    function loadAdConfig() {
+      try {
+        const raw = localStorage.getItem(LS_AD_CFG_KEY);
+        if (raw) state.adCfg = { ...state.adCfg, ...JSON.parse(raw) };
+      } catch {}
+      applyAdConfig();
+    }
+
+    function applyAdConfig() {
+      document.getElementById('topAdText').textContent = state.adCfg.topText;
+      document.getElementById('feedAdText').textContent = state.adCfg.feedText;
+      document.getElementById('footerAdSlot').textContent = state.adCfg.footerText;
     }
 
     function makeStarterDataUrl(category, title, tags, c1, c2) {
@@ -445,116 +503,82 @@
         title,
         category,
         tags: ['sample', 'starter', ...tags],
-        dataUrl: makeStarterDataUrl(category, title, tags, c1, c2),
+        imageUrl: makeStarterDataUrl(category, title, tags, c1, c2),
         isStarter: true,
         createdAt: 1000 + idx
       }));
     }
 
-    function openIndexedDb() {
-      return new Promise((resolve) => {
-        if (!('indexedDB' in window)) return resolve(null);
-        try {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-            }
+    async function loadFirestoreUploads() {
+      try {
+        const res = await fetch(FIRESTORE_COLLECTION_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        const docs = Array.isArray(data.documents) ? data.documents : [];
+        state.uploads = docs.map((doc) => {
+          const f = doc.fields || {};
+          const docName = doc.name ? doc.name.split('/').pop() : '';
+          return {
+            id: f.id?.stringValue || docName || `fs_${Math.random().toString(36).slice(2, 8)}`,
+            docName,
+            title: f.title?.stringValue || 'Untitled',
+            category: f.category?.stringValue || 'Uploaded',
+            tags: (f.tags?.stringValue || '').split(',').map((t) => t.trim().toLowerCase()).filter(Boolean),
+            imageUrl: f.imageUrl?.stringValue || '',
+            isStarter: false,
+            createdAt: Number(f.createdAt?.integerValue || Date.now())
           };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        } catch {
-          resolve(null);
+        }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      } catch {
+        toast('Firestore sync failed; showing starter items.', 'error');
+      }
+      updateStorageLabel();
+    }
+
+    async function createFirestoreDoc(item) {
+      const payload = {
+        fields: {
+          id: { stringValue: item.id },
+          title: { stringValue: item.title },
+          category: { stringValue: item.category },
+          tags: { stringValue: item.tags.join(', ') },
+          imageUrl: { stringValue: item.imageUrl },
+          createdAt: { integerValue: String(item.createdAt) }
         }
+      };
+      const res = await fetch(FIRESTORE_COLLECTION_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Firestore POST failed');
+      const created = await res.json();
+      item.docName = created.name ? created.name.split('/').pop() : '';
+    }
+
+    async function patchFirestoreDoc(item) {
+      if (!item.docName) return;
+      const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/wallpapers/${item.docName}?key=${FIREBASE_CONFIG.apiKey}`;
+      const payload = {
+        fields: {
+          id: { stringValue: item.id },
+          title: { stringValue: item.title },
+          category: { stringValue: item.category },
+          tags: { stringValue: item.tags.join(', ') },
+          imageUrl: { stringValue: item.imageUrl },
+          createdAt: { integerValue: String(item.createdAt) }
+        }
+      };
+      await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
     }
 
-    function readFallback() {
-      try {
-        const raw = localStorage.getItem(LS_FALLBACK_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function writeFallback(items) {
-      try {
-        localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(items));
-      } catch {
-        toast('localStorage quota reached.', 'error');
-      }
-    }
-
-    async function loadUploads() {
-      state.db = await openIndexedDb();
-      if (state.db) {
-        await new Promise((resolve) => {
-          const tx = state.db.transaction(STORE_NAME, 'readonly');
-          const req = tx.objectStore(STORE_NAME).getAll();
-          req.onsuccess = () => {
-            state.uploads = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            resolve();
-          };
-          req.onerror = () => {
-            state.usingFallbackStorage = true;
-            state.uploads = readFallback();
-            resolve();
-          };
-        });
-      } else {
-        state.usingFallbackStorage = true;
-        state.uploads = readFallback();
-      }
-      updateStorageLabel();
-    }
-
-    async function saveUpload(item) {
-      if (state.db && !state.usingFallbackStorage) {
-        await new Promise((resolve) => {
-          const tx = state.db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put(item);
-          tx.oncomplete = resolve;
-          tx.onerror = () => {
-            state.usingFallbackStorage = true;
-            const fb = readFallback().filter((x) => x.id !== item.id);
-            fb.unshift(item);
-            writeFallback(fb);
-            resolve();
-          };
-        });
-      } else {
-        const fb = readFallback().filter((x) => x.id !== item.id);
-        fb.unshift(item);
-        writeFallback(fb);
-      }
-      updateStorageLabel();
-    }
-
-    async function deleteUpload(id) {
-      state.uploads = state.uploads.filter((u) => u.id !== id);
-      state.queueIds = state.queueIds.filter((q) => q !== id);
-      if (state.db && !state.usingFallbackStorage) {
-        await new Promise((resolve) => {
-          const tx = state.db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).delete(id);
-          tx.oncomplete = resolve;
-          tx.onerror = resolve;
-        });
-      } else {
-        writeFallback(state.uploads);
-      }
-      updateStorageLabel();
-      renderGallery();
-      renderQueue();
-      toast('Deleted wallpaper.', 'info');
-    }
-
     function updateStorageLabel() {
-      const mode = state.usingFallbackStorage ? 'localStorage fallback' : 'IndexedDB';
-      document.getElementById('storageStatus').textContent = `Uploads: ${state.uploads.length} • ${mode}`;
+      document.getElementById('storageStatus').textContent =
+        `Uploads: ${state.uploads.length} / ${UPLOAD_LIMIT} • Delete Locked • 18+ Blocked`;
     }
 
     function allItems() {
@@ -567,7 +591,7 @@
       const title = String(item.title || '').toLowerCase();
       const category = String(item.category || '').toLowerCase();
       const tags = (item.tags || []).map((t) => String(t).toLowerCase());
-      return title.includes(q) || category === q || tags.includes(q) || tags.some((t) => t === q);
+      return title.includes(q) || category === q || tags.includes(q);
     }
 
     function findMatchingCategoryChip(query) {
@@ -641,7 +665,7 @@
         imgWrap.className = 'relative aspect-[3/2] bg-slate-950 overflow-hidden';
 
         const img = document.createElement('img');
-        img.src = item.dataUrl;
+        img.src = item.imageUrl;
         img.alt = item.title;
         img.loading = 'lazy';
         img.className = 'w-full h-full object-cover';
@@ -677,11 +701,13 @@
         const queued = state.queueIds.includes(item.id);
 
         if (unlocked) {
-          const dl = document.createElement('button');
-          dl.type = 'button';
-          dl.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300';
+          const dl = document.createElement('a');
+          dl.href = item.imageUrl;
+          dl.target = '_blank';
+          dl.rel = 'noopener';
+          dl.download = `${item.title.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}.png`;
+          dl.className = 'flex-1 text-center py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300';
           dl.textContent = 'Download';
-          dl.addEventListener('click', () => triggerDownload(item));
           actions.appendChild(dl);
         } else {
           const qBtn = document.createElement('button');
@@ -700,14 +726,15 @@
           editBtn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border border-sky-400/40 text-sky-300 hover:bg-sky-400/15';
           editBtn.textContent = 'Edit';
           editBtn.addEventListener('click', () => openEditModal(item));
+          actions.appendChild(editBtn);
 
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border border-rose-400/50 text-rose-300 hover:bg-rose-500/20';
-          delBtn.textContent = 'Delete';
-          delBtn.addEventListener('click', () => deleteUpload(item.id));
-
-          actions.append(editBtn, delBtn);
+          if (ALLOW_DELETE) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'px-2.5 py-2 rounded-xl text-xs font-bold border border-rose-400/50 text-rose-300';
+            delBtn.textContent = 'Delete';
+            actions.appendChild(delBtn);
+          }
         }
 
         body.appendChild(actions);
@@ -764,14 +791,22 @@
       const box = document.getElementById('adRunnerBox');
       const label = document.getElementById('adRunnerLabel');
       const bar = document.getElementById('adRunnerBar');
+      const frame = document.getElementById('adRunnerFrame');
       box.classList.remove('hidden');
+
+      if (state.adCfg.adUrl) {
+        frame.src = state.adCfg.adUrl;
+        frame.classList.remove('hidden');
+      } else {
+        frame.classList.add('hidden');
+      }
 
       for (let i = 1; i <= total; i++) {
         label.textContent = `Watching Ad ${i} of ${total}...`;
         bar.style.width = '0%';
         await new Promise((r) => setTimeout(r, 80));
         bar.style.width = '100%';
-        await new Promise((r) => setTimeout(r, 800));
+        await new Promise((r) => setTimeout(r, 900));
         state.adsDone = i;
         renderQueue();
       }
@@ -779,19 +814,12 @@
       state.queueIds.forEach((id) => state.unlockedIds.add(id));
       state.queueIds = [];
       state.adsDone = 0;
+      frame.classList.add('hidden');
       box.classList.add('hidden');
       closeModal('queueModal');
       renderGallery();
       renderQueue();
       toast(`Unlocked ${total} wallpaper(s).`, 'success');
-    }
-
-    function triggerDownload(item) {
-      const a = document.createElement('a');
-      a.href = item.dataUrl;
-      a.download = `${item.title.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}.png`;
-      a.click();
-      toast(`Downloading "${item.title}".`, 'success');
     }
 
     function openModal(id) {
@@ -835,13 +863,17 @@
       requestAnimationFrame(tick);
     }
 
-    function fileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ''));
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+        method: 'POST',
+        body: formData
       });
+      const data = await res.json();
+      if (!res.ok || !data.secure_url) throw new Error('Cloudinary upload failed');
+      return data.secure_url;
     }
 
     window.addEventListener('pointermove', (e) => {
@@ -859,6 +891,8 @@
         document.getElementById('sunlightBtn').textContent = 'Dark Mode';
       }
 
+      loadAdConfig();
+
       const uploadCat = document.getElementById('uploadCategorySelect');
       const editCat = document.getElementById('editCategory');
       CATEGORIES.filter((c) => c !== 'All' && c !== 'Uploaded').forEach((c) => {
@@ -867,7 +901,7 @@
       });
 
       state.starterItems = buildStarterItems();
-      await loadUploads();
+      await loadFirestoreUploads();
       renderGallery();
       renderQueue();
       initBokeh();
@@ -876,6 +910,28 @@
         const sun = document.documentElement.classList.toggle('sunlight');
         localStorage.setItem(LS_SUNLIGHT_KEY, sun ? '1' : '0');
         document.getElementById('sunlightBtn').textContent = sun ? 'Dark Mode' : 'Sunlight Mode';
+      });
+
+      document.getElementById('openAdConfigBtn').addEventListener('click', () => {
+        document.getElementById('cfgTopAd').value = state.adCfg.topText;
+        document.getElementById('cfgFeedAd').value = state.adCfg.feedText;
+        document.getElementById('cfgFooterAd').value = state.adCfg.footerText;
+        document.getElementById('cfgAdUrl').value = state.adCfg.adUrl;
+        openModal('adConfigModal');
+      });
+
+      document.getElementById('adConfigForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.adCfg = {
+          topText: document.getElementById('cfgTopAd').value.trim() || state.adCfg.topText,
+          feedText: document.getElementById('cfgFeedAd').value.trim() || state.adCfg.feedText,
+          footerText: document.getElementById('cfgFooterAd').value.trim() || state.adCfg.footerText,
+          adUrl: document.getElementById('cfgAdUrl').value.trim()
+        };
+        localStorage.setItem(LS_AD_CFG_KEY, JSON.stringify(state.adCfg));
+        applyAdConfig();
+        closeModal('adConfigModal');
+        toast('Ad settings saved.', 'success');
       });
 
       document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -906,7 +962,13 @@
       document.getElementById('resetBtn').addEventListener('click', resetAll);
       document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
 
-      document.getElementById('openUploadBtn').addEventListener('click', () => openModal('uploadModal'));
+      document.getElementById('openUploadBtn').addEventListener('click', () => {
+        if (state.uploads.length >= UPLOAD_LIMIT) {
+          toast(`Upload limit (${UPLOAD_LIMIT}) reached.`, 'error');
+          return;
+        }
+        openModal('uploadModal');
+      });
       document.getElementById('emptyUploadBtn').addEventListener('click', () => openModal('uploadModal'));
       document.getElementById('openQueueBtn').addEventListener('click', () => { renderQueue(); openModal('queueModal'); });
       document.getElementById('feedQueueBtn').addEventListener('click', () => { renderQueue(); openModal('queueModal'); });
@@ -943,36 +1005,57 @@
           toast('Select at least one image first.', 'error');
           return;
         }
+        const remaining = UPLOAD_LIMIT - state.uploads.length;
+        if (remaining <= 0) {
+          toast(`Upload limit (${UPLOAD_LIMIT}) reached.`, 'error');
+          return;
+        }
+
         const baseTitle = document.getElementById('uploadBaseTitle').value.trim();
         const category = document.getElementById('uploadCategorySelect').value;
         const extraTags = document.getElementById('uploadTagsInput').value
           .split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
 
+        const batch = state.pendingFiles.slice(0, remaining);
         const pWrap = document.getElementById('uploadProgressWrap');
         const pLabel = document.getElementById('uploadProgressLabel');
         const pPct = document.getElementById('uploadProgressPct');
         const pBar = document.getElementById('uploadProgressBar');
         pWrap.classList.remove('hidden');
 
-        const total = state.pendingFiles.length;
-        for (let i = 0; i < total; i++) {
-          const file = state.pendingFiles[i];
-          const dataUrl = await fileToDataUrl(file);
+        let savedCount = 0;
+        for (let i = 0; i < batch.length; i++) {
+          const file = batch[i];
           const cleanName = file.name.replace(/\.[^.]+$/, '');
-          const title = baseTitle ? (total > 1 ? `${baseTitle} #${i + 1}` : baseTitle) : cleanName;
-          const item = {
-            id: `up_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
-            title,
-            category,
-            tags: ['uploaded', category.toLowerCase(), ...extraTags],
-            dataUrl,
-            isStarter: false,
-            createdAt: Date.now() + i
-          };
-          state.uploads.unshift(item);
-          await saveUpload(item);
-          const pct = Math.round(((i + 1) / total) * 100);
-          pLabel.textContent = `Saving ${i + 1} of ${total}...`;
+          const title = baseTitle ? (batch.length > 1 ? `${baseTitle} #${i + 1}` : baseTitle) : cleanName;
+          const combinedText = `${title} ${file.name} ${extraTags.join(' ')}`;
+
+          if (isAdultContent(combinedText)) {
+            toast(`Blocked adult content: ${title}`, 'error');
+            continue;
+          }
+
+          try {
+            pLabel.textContent = `Uploading ${i + 1} of ${batch.length}...`;
+            const imageUrl = await uploadToCloudinary(file);
+            const item = {
+              id: `up_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`,
+              docName: '',
+              title,
+              category,
+              tags: ['uploaded', category.toLowerCase(), ...extraTags],
+              imageUrl,
+              isStarter: false,
+              createdAt: Date.now() + i
+            };
+            await createFirestoreDoc(item);
+            state.uploads.unshift(item);
+            savedCount++;
+          } catch {
+            toast(`Failed uploading ${title}.`, 'error');
+          }
+
+          const pct = Math.round(((i + 1) / batch.length) * 100);
           pPct.textContent = `${pct}%`;
           pBar.style.width = `${pct}%`;
         }
@@ -983,9 +1066,9 @@
         document.getElementById('uploadSelectionInfo').classList.add('hidden');
         pWrap.classList.add('hidden');
         closeModal('uploadModal');
-        state.category = category;
+        updateStorageLabel();
         renderGallery();
-        toast(`Saved ${total} wallpaper(s) to ${category}.`, 'success');
+        if (savedCount) toast(`Uploaded ${savedCount} wallpaper(s).`, 'success');
       });
 
       document.getElementById('editForm').addEventListener('submit', async (e) => {
@@ -997,7 +1080,7 @@
         target.category = document.getElementById('editCategory').value;
         target.tags = document.getElementById('editTags').value
           .split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
-        await saveUpload(target);
+        await patchFirestoreDoc(target);
         closeModal('editModal');
         renderGallery();
         toast('Updated wallpaper details.', 'success');
@@ -1015,7 +1098,9 @@
         const payload = {
           app: 'ZX Wallpaper',
           exportedAt: new Date().toISOString(),
-          uploads: state.uploads.map(({ id, title, category, tags, createdAt }) => ({ id, title, category, tags, createdAt }))
+          uploads: state.uploads.map(({ id, title, category, tags, imageUrl, createdAt }) => ({
+            id, title, category, tags, imageUrl, createdAt
+          }))
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1040,7 +1125,7 @@
               existing.title = meta.title || existing.title;
               existing.category = meta.category || existing.category;
               existing.tags = Array.isArray(meta.tags) ? meta.tags : existing.tags;
-              await saveUpload(existing);
+              await patchFirestoreDoc(existing);
               updated++;
             }
           }
